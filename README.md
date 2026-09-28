@@ -5,9 +5,12 @@ PC版デコンパイルをPSPのSC（メインCPU）・GE（描画）向けに�
 
 > This port is based on an AI-generated decompilation of TH08 that is not affiliated with or endorsed by Gensokyo Club. Gensokyo Club does not provide support for this project. For the community-maintained decompilation, refer to the official Gensokyo Club repositories.
 
-## 最新版: v0.4.0 / Go r249 MECC音声版
+## 最新版: v0.4.1 / 紅魔組デモ同期修正版
 
-[リリースとダウンロード](https://github.com/kan8223-dotcom/th08-psp-native/releases/tag/v0.4.0)
+[リリースとダウンロード](https://github.com/kan8223-dotcom/th08-psp-native/releases/tag/v0.4.1)
+
+- **紅魔組（咲夜／レミリア）の低速ショットの乱数範囲を修正。** `demorpy3` の同期ずれの原因だった角度計算に、符号付き乱数を使用します。
+- v0.4.0 の r249 をベースにした修正版です。今回の公開バイナリの実機動作は未確認です。検証範囲は [v0.4.1公開記録](docs/releases/scarletfix_20260928.md) を参照してください。
 
 - **MECC（Media Engine Custom Core、m-c/d、MIT）を使用して音声ミキシングをMEへ移しました。** 非音声MEは無効で、ゲーム進行・描画用データ生成はSC側です。
 - PCM・出力・スタックはMain RAM。**MEローカルeDRAM/MIST不使用。** 描画用のGE側4MiB eDRAMとは別です。
@@ -15,7 +18,7 @@ PC版デコンパイルをPSPのSC（メインCPU）・GE（描画）向けに�
 - **公開版は診断ログとCPU使用率グラフを無効化。** ゲーム本来のFPS表示、セーブ、リプレイ保存は残します。
 - MEの起動時自己検査、失敗時のSCフォールバック、タイムアウト保護、安全な終了処理は残しています。
 
-今回の対象・実機確認環境は **PSP Go / M2 / ARK / 423MHz** です。
+対象機種・過去のr249実機確認環境は **PSP Go / M2 / ARK / 423MHz** です。
 この新しいネイティブ描画版のPSP-2000/3000動作は未確認、PSP-1000は非対応です。
 オーバークロックの安定性を保証しません。内蔵ストレージの停止問題は
 [従来の注意事項](docs/psp-go-internal-storage-stall.md)を参照してください。
@@ -55,7 +58,7 @@ PSPDEV/PSPSDK、psp-gcc、PSP SDL2/image/ttf、CMake、Python 3、xxdが必要�
 リリースのソースチェックアウトで実行します。原作データはビルドには不要です。
 
 ```sh
-JOBS=8 bash tools/build_go_r249_release_20260922.sh
+JOBS=8 bash tools/build_go_scarletfix_release_20260928.sh
 ```
 
 既定でcleanビルドを行います。設定と継承レシピはすべて公開ソースに含まれます。

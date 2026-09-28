@@ -1,5 +1,17 @@
 # Current reconstruction handoff
 
+## Public PSP Go Scarlet Team fix / v0.4.1 (2026-09-28)
+
+The public r249/v0.4.0 baseline now includes the supplied signed-random-angle
+fix in SpawnRandomizedShot (0x004501b0), in Player.cpp and PlayerOptionProbe.cpp.
+No other game-source changes are included. Build with
+`tools/build_go_scarletfix_release_20260928.sh`; product ID is
+`r249T-scarletfix-nolog-20260928`, diagnostic logging OFF and CPU graph OFF.
+Native GE and audio-only MECC behavior remain the public r249 configuration.
+This publication does not change the private Go build, hardware installation,
+Android tree, or PSP-1000 lane. See `docs/releases/scarletfix_20260928.md` for
+validation scope. The exact public product remains hardware-unverified.
+
 ## Public PSP Go r249 checkpoint (2026-09-22)
 
 Current public source is the Go native-renderer/audio-MECC branch, not the
